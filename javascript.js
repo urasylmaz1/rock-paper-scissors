@@ -1,3 +1,19 @@
+let playerScore = 0;
+let computerScore = 0;
+const resultDiv = document.getElementById('result');
+const buttons = document.querySelectorAll('button');
+
+
+function updateResults(message) {
+    resultDiv.textContent = "Player Score: " + playerScore + " | Computer Score: " + computerScore + " | " + message;
+    if (playerScore >= 5) {
+        resultDiv.textContent += "You reached 5 points first! You win the game!";
+    }
+    if (computerScore >= 5) {
+        resultDiv.textContent += "The computer reached 5 points first! You lose the game!";
+    }
+}
+
 function getComputerChoice() {
     let randomNumber = Math.floor(Math.random() * 3);
     switch (randomNumber) {
@@ -10,15 +26,6 @@ function getComputerChoice() {
     }  
 }
 
-function getHumanChoice(){
-    let choice= prompt("Enter your choice: rock, paper, or scissors").toLowerCase();
-    if (choice === "rock" || choice === "paper" || choice === "scissors") {
-        return choice;
-    } else {
-        alert("Invalid choice, please try again.");
-        return getHumanChoice();
-    }
-}
 
 function playRound(playerSelection, computerSelection) {
     if (playerSelection === computerSelection) {
@@ -34,30 +41,21 @@ function playRound(playerSelection, computerSelection) {
     }
 }
 
-function playGame() {
-    let playerScore = 0;
-    let computerScore = 0;
-    for (let i = 0; i < 5; i++) {
-        let playerSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        let result = playRound(playerSelection, computerSelection);
-        console.log(result);
+buttons.forEach((button) => {
+    
+    button.addEventListener('click', function() {
         
+        const playerSelection = button.id;
+        const result= playRound(playerSelection, getComputerChoice());  
         if (result.startsWith("You win!")) {
             playerScore++;
         } else if (result.startsWith("You lose!")) {
             computerScore++;
         }
-    }
-    
-    console.log(`Final Score: Player ${playerScore} - Computer ${computerScore}`);
-    if (playerScore > computerScore) {
-        console.log("Congratulations! You are the overall winner!");
-    } else if (playerScore < computerScore) {
-        console.log("Sorry! The computer is the overall winner.");
-    } else {
-        console.log("It's an overall tie!");
-    }
-}
+        updateResults(result);
 
-playGame();
+        if (playerScore >= 5 || computerScore >= 5) {
+         document.querySelectorAll('button').forEach(btn => btn.disabled = true);}
+    }); 
+});
+
